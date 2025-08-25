@@ -1,0 +1,13 @@
+#include <iostream>
+#include <chrono>
+#include <thread>
+using namespace std;
+
+int main() {
+    while (true) {
+        auto now = chrono::system_clock::to_time_t(chrono::system_clock::now());
+        cout << "\r" << ctime(&now) << flush;
+        this_thread::sleep_for(chrono::seconds(1));
+    }
+    return 0;
+}
